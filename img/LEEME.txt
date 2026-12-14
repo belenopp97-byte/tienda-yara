@@ -1,0 +1,26 @@
+FOTOS DE LAS VELAS
+==================
+
+Cada vela usa la foto con su mismo nombre (en minúscula, sin tildes, .jpg):
+
+  osito.jpg            -> Vela Osito
+  budita.jpg           -> Vela Budita
+  burbujas.jpg         -> Vela Burbujas
+  margarita-rosa.jpg   -> Vela Margarita Rosa
+  margaritas.jpg       -> Vela Jardín de Margaritas
+  ambar.jpg            -> Vela Vaso Ámbar
+  clasica.jpg          -> Vela Clásica de Soja
+  chopp.jpg            -> Vela Chopp de Cerveza
+  cafe.jpg             -> Vela Café con Chocolate
+  copa-cookies.jpg     -> Vela Copa Cookies
+
+Para cambiar una foto, reemplazá el archivo manteniendo el mismo nombre.
+Para agregar una vela nueva, sumala en js/app.js (lista "products") y poné
+acá su foto con el mismo "id".
+
+Consejos:
+- Fotos verticales (por ejemplo 800 x 1000 px), de menos de 300 KB.
+  Podés achicarlas gratis en squoosh.app
+- Si una foto falta, la página muestra un dibujo de vela en su lugar.
+- Usá fotos tuyas o de sitios gratuitos como unsplash.com o pexels.com.
+  No uses fotos con etiquetas o marcas de agua de otras marcas.

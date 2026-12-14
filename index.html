@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yara tienda de velas</title>
+  <meta name="claude:search" content="Tienda online de velas aromáticas llamada Yara, hecha como proyecto de portafolio. Portada nocturna con velas ilustradas que se prenden y se apagan al tocarlas, catálogo con fotos de velas con forma de osito, budita, burbujas, flores, chopp de cerveza y postres, filtrable por tipo, ficha con tamaño y horas de duración, carrito con descuento por combo y guía de cuidados. Colores ciruela oscuro, rosa y durazno; parece un e-commerce de velas artesanales.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="#inicio">yara</a>
+    <nav class="links" aria-label="Principal">
+      <a href="#catalogo">Velas</a>
+      <a href="#cuidados">Cuidados</a>
+      <a href="#boletin">Novedades</a>
+    </nav>
+    <button class="cart-btn" id="cartOpen" aria-label="Abrir carrito">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span>Carrito</span>
+      <b id="cartCount">0</b>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero band" id="inicio">
+      <div class="hero-text">
+        <p class="kicker">Velas de soja hechas a mano</p>
+        <h1>Aromas que convierten la casa en tu lugar favorito</h1>
+        <p class="lead">Cera de soja natural, mechas de algodón y fragancias libres de ftalatos. Cada vela se vierte a mano, en tandas chicas.</p>
+        <div class="hero-cta">
+          <a class="btn glow" href="#catalogo">Ver las velas</a>
+          <a class="btn ghost" href="#cuidados">Cómo cuidarlas</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div id="heroArt"></div>
+        <p class="hint">Tocá una vela para apagarla o prenderla</p>
+      </div>
+    </section>
+
+    <section class="perks band" aria-label="Ventajas">
+      <div><b>15% off</b><span>llevando 3 velas o más</span></div>
+      <div><b>3 cuotas sin interés</b><span>con todas las tarjetas</span></div>
+      <div><b>Envío gratis</b><span>en compras desde $50.000</span></div>
+    </section>
+
+    <section class="catalog band" id="catalogo">
+      <div class="catalog-head">
+        <h2>Elegí tu vela</h2>
+        <div class="filters scroll" id="filters" role="tablist" aria-label="Filtrar por tipo de vela"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="note">Productos, precios y fotos de ejemplo: es una tienda de demostración.</p>
+    </section>
+
+    <section class="care band" id="cuidados">
+      <div class="care-art" id="careArt" aria-hidden="true"></div>
+      <div class="care-text">
+        <h2>Cómo cuidar tu vela para que dure más</h2>
+        <p>Una vela bien cuidada se quema pareja, no hace humo y te rinde todas las horas que promete.</p>
+        <ol class="steps">
+          <li><b>Primer encendido</b><span>Dejala prendida 2 a 3 horas, hasta que se derrita toda la superficie. Así no hace "túnel".</span></li>
+          <li><b>Recortá la mecha</b><span>Dejala en 5 mm antes de cada uso, para una llama chica y sin hollín.</span></li>
+          <li><b>Máximo 4 horas</b><span>Después apagala y esperá a que se enfríe antes de volver a prenderla.</span></li>
+          <li><b>Apagala sin soplar</b><span>Usá un apagavelas o la tapa: evitás el humo y que salpique la cera.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="newsletter band" id="boletin">
+      <div>
+        <h2>Sumate y enterate de los aromas nuevos</h2>
+        <p>Un mail por mes, sin spam. Lanzamientos, reposiciones y ediciones de temporada.</p>
+      </div>
+      <form id="newsForm" class="news-form">
+        <label for="newsEmail" class="sr">Tu mail</label>
+        <input id="newsEmail" type="email" required placeholder="tu@mail.com" autocomplete="email">
+        <button class="btn" type="submit">Suscribirme</button>
+        <p class="news-msg" id="newsMsg" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer band">
+    <a class="logo" href="#inicio">yara</a>
+    <div class="foot-cols">
+      <div><b>Tienda</b><a href="#catalogo">Velas</a><a href="#catalogo">Combos</a><a href="#catalogo">Regalos</a></div>
+      <div><b>Ayuda</b><a href="#inicio">Envíos y cuotas</a><a href="#cuidados">Cuidados</a><a href="#inicio">Cambios</a></div>
+      <div><b>Marca</b><a href="#cuidados">Cómo las hacemos</a><a href="#boletin">Newsletter</a></div>
+    </div>
+    <p class="small">Proyecto de portafolio · tienda ficticia, no se procesan pagos.</p>
+  </footer>
+
+  <!-- Ficha de producto -->
+  <dialog id="product" class="product">
+    <button class="close" id="productClose" aria-label="Cerrar">×</button>
+    <div class="product-art" id="productArt"></div>
+    <div class="product-info">
+      <p class="kicker" id="productCat"></p>
+      <h3 id="productName"></h3>
+      <p class="price" id="productPrice"></p>
+      <p class="cuotas" id="productCuotas"></p>
+      <p id="productDesc"></p>
+      <p class="notes"><b>Notas:</b> <span id="productNotes"></span></p>
+      <p class="label">Tamaño</p>
+      <div class="sizes" id="sizes"></div>
+      <p class="burn" id="productBurn"></p>
+      <button class="btn full" id="addToCart">Agregar al carrito</button>
+    </div>
+  </dialog>
+
+  <!-- Carrito -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Tu carrito" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>Tu carrito</h3>
+      <button class="close" id="cartClose" aria-label="Cerrar carrito">×</button>
+    </div>
+    <ul class="cart-list" id="cartList"></ul>
+    <div class="drawer-foot">
+      <p class="combo" id="comboMsg"></p>
+      <p class="ship" id="shipMsg"></p>
+      <div class="bar"><i id="shipBar"></i></div>
+      <p class="row" id="discountRow" hidden><span>Descuento combo (15%)</span><b id="cartDiscount"></b></p>
+      <p class="total"><span>Total</span><b id="cartTotal">$0</b></p>
+      <button class="btn full" id="checkout">Finalizar compra</button>
+      <p class="small" id="checkoutMsg" role="status"></p>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
